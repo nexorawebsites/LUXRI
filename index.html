@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXRI - Premium Organic Oils & Creams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark: #1a1a1a;
+            --gray-dark: #2a2a2a;
+            --gray: #555;
+            --gray-light: #999;
+            --gray-lighter: #e0e0e0;
+            --white: #ffffff;
+            --off-white: #f8f8f8;
+            --cream: #fafafa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--white);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--black);
+            border-radius: 4px;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.03;
+            background: var(--black);
+            animation: floatShape 20s infinite ease-in-out;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            right: -150px;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 500px;
+            height: 500px;
+            bottom: -200px;
+            left: 30%;
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+
+        .floating-shape:nth-child(4) {
+            width: 300px;
+            height: 300px;
+            top: 30%;
+            left: 20%;
+            animation-duration: 28s;
+            animation-delay: -7s;
+        }
+
+        .floating-shape:nth-child(5) {
+            width: 350px;
+            height: 350px;
+            top: 60%;
+            left: 60%;
+            animation-duration: 32s;
+            animation-delay: -3s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(100px, -80px) rotate(90deg) scale(1.1); }
+            50% { transform: translate(-50px, 100px) rotate(180deg) scale(0.9); }
+            75% { transform: translate(80px, 50px) rotate(270deg) scale(1.05); }
+        }
+
+        /* Moving particles */
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: var(--black);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 60px;
+            box-shadow: 0 2px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.5s;
+            position: relative;
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--black);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--black);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled .hamburger span {
+            background: var(--black);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1920&q=80') center/cover;
+            animation: heroBgMove 30s ease-in-out infinite alternate;
+            transform: scale(1.1);
+        }
+
+        @keyframes heroBgMove {
+            0% { transform: scale(1.1) translate(0, 0); }
+            33% { transform: scale(1.15) translate(-10px, -10px); }
+            66% { transform: scale(1.12) translate(10px, -5px); }
+            100% { transform: scale(1.1) translate(-5px, 10px); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 0, 0, 0.7) 0%,
+                rgba(0, 0, 0, 0.4) 50%,
+                rgba(0, 0, 0, 0.6) 100%
+            );
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 10px 30px;
+            margin-bottom: 30px;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInUp 1s 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+            opacity: 0;
+            animation: fadeInUp 1s 0.5s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            color: rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            animation: fadeInUp 1s 0.7s forwards;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 18px 55px;
+            background: var(--white);
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            opacity: 0;
+            animation: fadeInUp 1s 0.9s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .hero-btn:hover {
+            color: var(--white);
+        }
+
+        .hero-btn:hover::before {
+            left: 0;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: fadeInUp 1s 1.2s forwards;
+            opacity: 0;
+        }
+
+        .scroll-indicator span {
+            color: var(--white);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: var(--white);
+            animation: scrollDown 2s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { top: -50%; }
+            100% { top: 100%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 60px 40px;
+            background: var(--off-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 700px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 22px 60px 22px 30px;
+            border: 2px solid var(--gray-lighter);
+            background: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            outline: none;
+            transition: all 0.4s;
+            color: var(--black);
+        }
+
+        .search-container input::placeholder {
+            color: var(--gray-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .search-container input:focus {
+            border-color: var(--black);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--black);
+            border: none;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: var(--gray-dark);
+        }
+
+        .search-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        /* Store Description / Interactive Section */
+        .store-showcase {
+            padding: 0;
+            background: var(--white);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .showcase-image {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .showcase-image:hover img {
+            transform: scale(1.08);
+        }
+
+        .showcase-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .showcase-image:hover .showcase-image-overlay {
+            opacity: 1;
+        }
+
+        .showcase-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .showcase-label {
+            font-size: 0.65rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-bottom: 25px;
+        }
+
+        .showcase-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .showcase-desc {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: var(--gray-light);
+            font-weight: 300;
+            margin-bottom: 35px;
+        }
+
+        .showcase-features {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .feature-label {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-top: 5px;
+        }
+
+        /* Second Showcase - reversed */
+        .showcase-grid.reversed {
+            direction: rtl;
+        }
+
+        .showcase-grid.reversed > * {
+            direction: ltr;
+        }
+
+        .showcase-grid.reversed .showcase-text {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .showcase-grid.reversed .showcase-title {
+            color: var(--black);
+        }
+
+        .showcase-grid.reversed .showcase-desc {
+            color: var(--gray);
+        }
+
+        .showcase-grid.reversed .feature-number {
+            color: var(--black);
+        }
+
+        .showcase-grid.reversed .showcase-label {
+            color: var(--gray);
+        }
+
+        .showcase-grid.reversed .feature-label {
+            color: var(--gray);
+        }
+
+        /* Interactive Banner */
+        .interactive-banner {
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=1920&q=80') center/cover;
+            transition: transform 0.3s ease-out;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .banner-text {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .banner-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .banner-text p {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 100px 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 2px;
+            background: var(--black);
+            margin: 0 auto;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--gray-lighter);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            group: true;
+        }
+
+        .product-card:hover {
+            border-color: var(--black);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            background: var(--off-white);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--black);
+            color: var(--white);
+            padding: 6px 14px;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .product-quick-order {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            text-align: center;
+            transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover .product-quick-order {
+            bottom: 0;
+        }
+
+        .product-quick-order a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .product-quick-order a svg {
+            width: 16px;
+            height: 16px;
+            fill: #25D366;
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-brand {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: 1px;
+        }
+
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            animation: whatsappPulse 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.7), 0 0 0 15px rgba(37, 211, 102, 0.1); }
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 80px;
+            background: var(--black);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 4px solid transparent;
+            border-left-color: var(--black);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 80px 60px 40px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo-footer {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .footer-col h4 {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 300;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: var(--gray-light);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 30px;
+            border: 2px solid var(--gray-lighter);
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        /* Background Sections */
+        .bg-black {
+            background: var(--black);
+        }
+
+        .bg-black .section-title {
+            color: var(--white);
+        }
+
+        .bg-black .section-line {
+            background: var(--white);
+        }
+
+        .bg-off-white {
+            background: var(--off-white);
+        }
+
+        /* Animations on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 5px;
+            transition: opacity 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            opacity: 0.6;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 2rem;
+            color: var(--white);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-text {
+                padding: 60px 40px;
+            }
+
+            .showcase-grid.reversed {
+                direction: ltr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .section {
+                padding: 80px 30px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.8rem;
+                letter-spacing: 3px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .showcase-title {
+                font-size: 2rem;
+            }
+
+            .showcase-features {
+                gap: 25px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .banner-text h2 {
+                font-size: 2rem;
+            }
+
+            .category-tabs {
+                gap: 8px;
+            }
+
+            .category-tab {
+                padding: 10px 18px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">LUXRI</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#oils">Oils</a></li>
+            <li><a href="#creams">Creams</a></li>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" onclick="toggleMenu()">✕</button>
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#oils" onclick="toggleMenu()">Oils</a>
+        <a href="#creams" onclick="toggleMenu()">Creams</a>
+        <a href="#brands" onclick="toggleMenu()">Brands</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">100% Organic & Natural</div>
+            <h1 class="hero-title">LUXRI</h1>
+            <p class="hero-subtitle">Premium Organic Oils & Luxury Creams</p>
+            <a href="#oils" class="hero-btn">Explore Collection</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search products, brands..." onkeyup="searchProducts()">
+            <button class="search-btn">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Store Showcase 1 -->
+    <div class="store-showcase reveal">
+        <div class="showcase-grid">
+            <div class="showcase-image">
+                <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80" alt="LUXRI Organic Oils">
+                <div class="showcase-image-overlay"></div>
+            </div>
+            <div class="showcase-text">
+                <span class="showcase-label">Our Story</span>
+                <h2 class="showcase-title">Pure Nature, Bottled for You</h2>
+                <p class="showcase-desc">At LUXRI, we believe in the transformative power of nature. Every drop of our organic oils is cold-pressed from the finest botanicals, sourced from sustainable farms across the Mediterranean. Our commitment to purity means zero chemicals, zero additives — just nature's most potent ingredients for your skin and wellness.</p>
+                <div class="showcase-features">
+                    <div class="feature-item">
+                        <div class="feature-number">100%</div>
+                        <div class="feature-label">Organic</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">50+</div>
+                        <div class="feature-label">Products</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">5K+</div>
+                        <div class="feature-label">Customers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Showcase 2 -->
+    <div class="store-showcase reveal">
+        <div class="showcase-grid reversed">
+            <div class="showcase-image">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80" alt="LUXRI Creams">
+                <div class="showcase-image-overlay"></div>
+            </div>
+            <div class="showcase-text">
+                <span class="showcase-label">Our Promise</span>
+                <h2 class="showcase-title">Luxury Meets Organic Care</h2>
+                <p class="showcase-desc">We handcraft each product with meticulous attention to detail. From our signature argan oil blends to our nourishing shea butter creams, every LUXRI product undergoes rigorous quality testing. We deliver directly to your doorstep across Lebanon — simply tap to order via WhatsApp and experience the LUXRI difference.</p>
+                <div class="showcase-features">
+                    <div class="feature-item">
+                        <div class="feature-number">24h</div>
+                        <div class="feature-label">Delivery</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">4.9★</div>
+                        <div class="feature-label">Rating</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">0%</div>
+                        <div class="feature-label">Chemicals</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Banner -->
+    <div class="interactive-banner reveal" id="interactiveBanner">
+        <div class="banner-bg" id="bannerBg"></div>
+        <div class="banner-overlay">
+            <div class="banner-text">
+                <h2>Experience LUXRI</h2>
+                <p>Move your cursor to explore</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: Organic Oils - Brand: LUXRI Pure -->
+    <section class="section bg-off-white" id="oils">
+        <div class="section-header reveal">
+            <span class="section-label">Collection One</span>
+            <h2 class="section-title">LUXRI Pure Oils</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="category-tabs reveal">
+            <button class="category-tab active" onclick="filterProducts('all', this)">All</button>
+            <button class="category-tab" onclick="filterProducts('face', this)">Face</button>
+            <button class="category-tab" onclick="filterProducts('body', this)">Body</button>
+            <button class="category-tab" onclick="filterProducts('hair', this)">Hair</button>
+        </div>
+        <div class="products-grid">
+            <div class="product-card reveal" data-name="argan oil" data-category="face">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&q=80" alt="Argan Oil">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Pure%20Argan%20Oil%20-%20%2435" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Pure</div>
+                    <div class="product-name">Pure Argan Oil</div>
+                    <div class="product-price">$35.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="jojoba oil" data-category="face">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600428877878-1a0fd85beda8?w=500&q=80" alt="Jojoba Oil">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Golden%20Jojoba%20Oil%20-%20%2428" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Pure</div>
+                    <div class="product-name">Golden Jojoba Oil</div>
+                    <div class="product-price">$28.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="rosehip oil" data-category="face">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=500&q=80" alt="Rosehip Oil">
+                    <span class="product-badge">New</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Rosehip%20Seed%20Oil%20-%20%2432" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Pure</div>
+                    <div class="product-name">Rosehip Seed Oil</div>
+                    <div class="product-price">$32.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="coconut oil" data-category="hair">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=500&q=80" alt="Coconut Oil">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Virgin%20Coconut%20Oil%20-%20%2422" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Pure</div>
+                    <div class="product-name">Virgin Coconut Oil</div>
+                    <div class="product-price">$22.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Premium Blends - Brand: LUXRI Botanica -->
+    <section class="section" id="blends">
+        <div class="section-header reveal">
+            <span class="section-label">Collection Two</span>
+            <h2 class="section-title">LUXRI Botanica Blends</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="products-grid">
+            <div class="product-card reveal" data-name="lavender body oil">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b38b17?w=500&q=80" alt="Lavender Body Oil">
+                    <span class="product-badge">Popular</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Lavender%20Body%20Oil%20-%20%2438" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Botanica</div>
+                    <div class="product-name">Lavender Body Oil</div>
+                    <div class="product-price">$38.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="tea tree essential oil">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1547793548-7a0e7dfdb24f?w=500&q=80" alt="Tea Tree Oil">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Tea%20Tree%20Essential%20Oil%20-%20%2425" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Botanica</div>
+                    <div class="product-name">Tea Tree Essential Oil</div>
+                    <div class="product-price">$25.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="rose elixir oil">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80" alt="Rose Elixir">
+                    <span class="product-badge">Limited</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Rose%20Elixir%20Oil%20-%20%2445" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Botanica</div>
+                    <div class="product-name">Rose Elixir Oil</div>
+                    <div class="product-price">$45.00 <span class="old-price">$55.00</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="eucalyptus mint oil">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583209814683-c023dd293cc6?w=500&q=80" alt="Eucalyptus Mint Oil">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Eucalyptus%20Mint%20Oil%20-%20%2430" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Botanica</div>
+                    <div class="product-name">Eucalyptus Mint Oil</div>
+                    <div class="product-price">$30.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Organic Creams - Brand: LUXRI Velvet -->
+    <section class="section bg-black" id="creams">
+        <div class="section-header reveal">
+            <span class="section-label" style="color:#777">Collection Three</span>
+            <h2 class="section-title">LUXRI Velvet Creams</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="products-grid">
+            <div class="product-card reveal" data-name="shea butter cream" style="border-color: #333;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=500&q=80" alt="Shea Butter Cream">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Shea%20Butter%20Rich%20Cream%20-%20%2440" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Velvet</div>
+                    <div class="product-name">Shea Butter Rich Cream</div>
+                    <div class="product-price">$40.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="vitamin c glow cream" style="border-color: #333;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b38b17?w=500&q=80" alt="Vitamin C Cream">
+                    <span class="product-badge">New</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Vitamin%20C%20Glow%20Cream%20-%20%2442" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Velvet</div>
+                    <div class="product-name">Vitamin C Glow Cream</div>
+                    <div class="product-price">$42.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="night repair cream" style="border-color: #333;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80" alt="Night Repair Cream">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Night%20Repair%20Cream%20-%20%2448" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Velvet</div>
+                    <div class="product-name">Night Repair Cream</div>
+                    <div class="product-price">$48.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="aloe vera moisturizer" style="border-color: #333;">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=500&q=80" alt="Aloe Vera Moisturizer">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Aloe%20Vera%20Moisturizer%20-%20%2433" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Velvet</div>
+                    <div class="product-name">Aloe Vera Moisturizer</div>
+                    <div class="product-price">$33.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Signature Collection - Brand: LUXRI Noir -->
+    <section class="section bg-off-white" id="brands">
+        <div class="section-header reveal">
+            <span class="section-label">Collection Four</span>
+            <h2 class="section-title">LUXRI Noir Signature</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="products-grid">
+            <div class="product-card reveal" data-name="black seed oil elixir">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&q=80" alt="Black Seed Oil">
+                    <span class="product-badge">Exclusive</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Black%20Seed%20Oil%20Elixir%20-%20%2455" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Noir</div>
+                    <div class="product-name">Black Seed Oil Elixir</div>
+                    <div class="product-price">$55.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="oud infused body cream">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=500&q=80" alt="Oud Body Cream">
+                    <span class="product-badge">Premium</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Oud%20Infused%20Body%20Cream%20-%20%2460" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Noir</div>
+                    <div class="product-name">Oud Infused Body Cream</div>
+                    <div class="product-price">$60.00</div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="24k gold face oil">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=80" alt="24K Gold Oil">
+                    <span class="product-badge">Luxury</span>
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%2024K%20Gold%20Face%20Oil%20-%20%2475" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Noir</div>
+                    <div class="product-name">24K Gold Face Oil</div>
+                    <div class="product-price">$75.00 <span class="old-price">$90.00</span></div>
+                </div>
+            </div>
+
+            <div class="product-card reveal" data-name="midnight jasmine cream">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80" alt="Jasmine Cream">
+                    <div class="product-quick-order">
+                        <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20want%20to%20order%20Midnight%20Jasmine%20Cream%20-%20%2452" target="_blank">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                            Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">LUXRI Noir</div>
+                    <div class="product-name">Midnight Jasmine Cream</div>
+                    <div class="product-price">$52.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo-footer">LUXRI</div>
+                <p>Premium organic oils and luxury creams, crafted with nature's finest ingredients. Delivered across Lebanon with love and care.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Brands</h4>
+                <ul>
+                    <li><a href="#oils">LUXRI Pure</a></li>
+                    <li><a href="#blends">LUXRI Botanica</a></li>
+                    <li><a href="#creams">LUXRI Velvet</a></li>
+                    <li><a href="#brands">LUXRI Noir</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#oils">Organic Oils</a></li>
+                    <li><a href="#creams">Creams</a></li>
+                    <li><a href="#brands">Signature</a></li>
+                    <li><a href="#blends">Blends</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="https://wa.me/96170705617" target="_blank">WhatsApp Order</a></li>
+                    <li><a href="tel:+96170705617">+961 70 705 617</a></li>
+                    <li><a href="#">Lebanon</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 LUXRI. All Rights Reserved.</p>
+            <p>Organic Beauty, Delivered.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/96170705617?text=Hi%20LUXRI!%20I%20would%20like%20to%20place%20an%20order" target="_blank" class="whatsapp-float">
+        <span class="whatsapp-tooltip">Order on WhatsApp</span>
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.644-1.217A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.993-1.953l-.429-.295-3.032.794.808-2.953-.324-.466A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+    </a>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Interactive Banner - Parallax mouse move
+        const banner = document.getElementById('interactiveBanner');
+        const bannerBg = document.getElementById('bannerBg');
+        
+        if (banner && bannerBg) {
+            banner.addEventListener('mousemove', (e) => {
+                const rect = banner.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                bannerBg.style.transform = `scale(1.1) translate(${x * 30}px, ${y * 30}px)`;
+            });
+
+            banner.addEventListener('mouseleave', () => {
+                bannerBg.style.transform = 'scale(1.1) translate(0, 0)';
+            });
+        }
+
+        // Search functionality
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name') || '';
+                const brandEl = card.querySelector('.product-brand');
+                const brand = brandEl ? brandEl.textContent.toLowerCase() : '';
+                
+                if (name.includes(query) || brand.includes(query) || query === '') {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Category filter tabs
+        function filterProducts(category, btn) {
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Filter products in the oils section only
+            const oilsSection = document.getElementById('oils');
+            const cards = oilsSection.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category') || 'all';
+                if (category === 'all' || cat === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const bg = document.querySelector('.animated-bg');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                particle.style.width = (Math.random() * 3 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                bg.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
